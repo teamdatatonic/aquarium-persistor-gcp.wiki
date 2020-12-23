@@ -154,6 +154,9 @@ Definition of variables passed to gcloud command for deploying Invoker CF:
 
 To fully automate the process, it is still necessary to create a Cloud Scheduler for Invoker function.
 ```bash
+#create an app engine if it already doesn't exist
+gcloud app create --region=${REGION}
+
 # make sure this variable was declared in the previous step! Uncomment if necessary
 # export CF_INVOKER_NAME=[NAME_OF_INVOKER_FUNCTION]
 export SCHEDULER_JOB_NAME=[SCHEDULER_JOB_NAME]  #e.g. job-syn-aqua-pull_scheduler
